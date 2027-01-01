@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>まとめノート</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b2c50">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" rel="stylesheet">
+<link href="style.css?v=202701011223" rel="stylesheet">
+</head>
+<body>
+<main class="view" id="home">
+  <div class="ht"><h1 class="g pill">まとめノート</h1><span class="sp"></span>
+    <label class="g find" id="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500"/></svg><input id="q" type="search" placeholder="ノートの中身も探す" aria-label="ノートを探す" autocomplete="off"></label>
+    <button class="g pill i" id="hmore" aria-label="その他" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button>
+    <button class="pill w" id="new">新しく書く</button></div>
+  <div id="strips"></div>
+  <div id="hits" hidden></div>
+  <p id="msg" role="status" hidden></p>
+</main>
+<main class="view" id="note" hidden>
+  <img class="sky" id="sky" alt="">
+  <div class="desk" id="pane">
+    <div class="lft"><button class="g pill" id="back" aria-label="教科の画面に戻る"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></span><span id="sname"></span></button><div class="g" id="idx" role="navigation" aria-label="目次"></div></div>
+    <div id="dock"><div id="fmt" role="toolbar" aria-label="道具">
+      <span class="heads"><button class="ic" id="back2" aria-label="教科の画面に戻る"><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button><button class="ic" id="idx2" aria-label="目次" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></svg></button></span>
+      <span class="ed"><span class="ur"><button class="ic" id="undo" aria-label="元に戻す"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h11a5 5 0 0 1 0 10h-3"/></svg></button><button class="ic" id="redo" aria-label="やり直す"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M20 10H9a5 5 0 0 0 0 10h3"/></svg></button></span>
+        <button class="key" id="fP" aria-haspopup="menu" aria-expanded="false"><span>本文</span><svg viewBox="0 0 24 24"><path d="M6 14.500l6-6 6 6"/></svg></button>
+        <button class="key" id="fA" aria-pressed="false" title="赤字（Ctrl+E）"><span>赤字</span></button>
+        <button class="key" id="fM" aria-pressed="false" title="マーカー（Ctrl+M）" aria-label="マーカー"><span>線</span></button>
+        <button class="key" id="fB" aria-pressed="false" title="太字（Ctrl+B）">太字</button>
+        <button class="key" id="fX" title="数式・化学式（Ctrl+K）" aria-label="数式・化学式"><span>x²</span></button>
+        <button class="key" id="fQ" aria-pressed="false" title="問いと答え">問い</button>
+        <button class="key" id="fK" aria-haspopup="menu" aria-expanded="false" title="枠">枠</button>
+        <button class="key" id="fS" aria-pressed="false" title="側注" aria-label="側注"><svg viewBox="0 0 24 24"><path d="M4 6h9M4 11h9M4 16h9M17 6h3M17 10h3M17 14h3"/></svg></button>
+        <button class="key" id="fT" title="表" aria-label="表"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.500"/><path d="M4 10h16M10 5v14"/></svg></button>
+        <button class="key" id="fI" title="画像" aria-label="画像"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4.500 16l4-4 3.500 3.500 3-3 4.500 4.500"/></svg></button></span></div></div>
+    <div class="rgt" id="rgt"><div class="g seg2" id="seg2" role="group" aria-label="編集か閲覧か"><button id="mEdit" aria-label="編集"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500l3 3L8 19zM14 7l3 3"/></svg><span>編集</span></button><button id="mView" aria-label="閲覧"><svg viewBox="0 0 24 24"><path d="M2.500 12c2.500-4.500 5.500-6.500 9.500-6.500s7 2 9.500 6.500c-2.500 4.500-5.500 6.500-9.500 6.500S5 16.500 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg><span>閲覧</span></button></div><button class="pill w" id="bTest">試す</button><button class="g pill" id="bSheet" aria-pressed="false" aria-label="赤シート"><i></i><span>赤シート</span></button><button class="g pill" id="bPool" aria-haspopup="menu" aria-expanded="false">覚える<span class="cnt"></span></button><button class="g pill" id="bMode" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" id="mic"></svg><span></span></button><button class="g pill i" id="oBtn" aria-label="目次" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></svg></button><button class="g pill i" id="more" aria-label="その他" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button><span id="st" role="status"></span><div id="pager"><span class="g" id="pn" role="status"></span><button class="g pill i" id="pPrev" aria-label="前のページ"><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button><button class="g pill i" id="pNext" aria-label="次のページ"><svg viewBox="0 0 24 24"><path d="M9.500 5l7 7-7 7"/></svg></button></div></div>
+    <div id="box">
+      <div id="book" class="pp" aria-hidden="true"><i></i></div>
+      <div id="scr"><div class="paper pp" id="paper"><header class="hd"><div><select id="sub" aria-label="教科"></select><textarea id="title" rows="1" aria-label="ノートの題" placeholder="題名"></textarea><div id="use" hidden><span>書き方の見本</span><button id="useGo">これを元に書く</button></div></div></header><div class="page" id="page"></div></div></div>
+      <div id="gut" class="pp" aria-hidden="true"><span></span><span></span></div>
+      <div id="sheet" class="pp" hidden></div>
+      <button id="grip" role="slider" aria-label="赤シートの位置" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" hidden><svg viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>赤字をタップすると答えが見える</button>
+    </div>
+    <section class="g" id="pool" aria-label="覚えること"></section>
+    <div id="ctx" role="toolbar" aria-label="選んでいるものの操作" hidden></div>
+    <section id="mxp" aria-label="数式を入れる" hidden>
+        <div class="top"><div class="seg" role="group" aria-label="種類"><button id="mM" aria-pressed="true">数式</button><button id="mC" aria-pressed="false">化学式</button></div><span class="sp"></span><label class="ck"><input type="checkbox" id="mD">1行で大きく</label></div>
+        <div id="mv" aria-live="polite"></div>
+        <textarea id="mt" rows="1" aria-label="数式の中身" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+        <div id="mk" role="group" aria-label="記号"></div>
+        <div id="mu" role="group" aria-label="このノートで使った式"></div>
+        <div class="end"><button class="sub" id="mDel">消す</button><span class="sp"></span><button class="sub" id="mNo">やめる</button><button class="go" id="mGo">入れる</button></div>
+      </section>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+</main>
+<main class="view" id="test" hidden>
+  <section id="tq" aria-label="問い"><img id="tsil" alt=""><div class="tt"><button class="ic" id="tback" aria-label="やめて戻る"><svg viewBox="0 0 24 24"><path d="M14.500 5l-7 7 7 7"/></svg></button><h1 id="tname"></h1><div id="tp" aria-hidden="true"></div><span id="tn"></span></div><div id="tb"><p id="tpath"></p><div class="pm" id="tqb"></div></div></section>
+  <section id="ta" aria-label="答え" aria-live="polite"></section>
+  <div class="te" id="te"></div>
+  <section id="tend" hidden><div id="tsky" style="display:block" aria-hidden="true"></div><h2></h2><div id="tendb"></div></section>
+</main>
+<div id="pdf" role="dialog" aria-modal="true" aria-label="PDFにする" hidden></div>
+<div id="prbox" aria-hidden="true"></div>
+<div id="toast" role="status" hidden><span></span><button></button></div>
+<script src="standalone.js?v=202701011223"></script>
+<script src="vendor.js?v=202701011223"></script>
+<script src="sample.js?v=202701011223"></script>
+<script src="app.js?v=202701011223"></script>
+</body>
+</html>
